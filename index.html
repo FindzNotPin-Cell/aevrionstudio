@@ -220,7 +220,8 @@ fetch(`https://api.github.com/repos/${REPO}/contents/`, {cache:'no-cache'})
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(files => files.filter(f => f.type === 'file' && /\.apk$/i.test(f.name))
     .sort((x, y) => y.name.localeCompare(x.name, undefined, {numeric:true}))[0])
-  .catch(() => ({name:'Aevrion.apk'}))   // cadangan kalau daftar repo tidak bisa dibaca
+  .catch(() => fetch('info.json', {cache:'no-store'}).then(r => r.json())
+    .then(d => d.apk ? {name:d.apk} : null))   // cadangan: nama APK dari info.json
   .then(apk => {
     if (!apk) return;
     const url = encodeURIComponent(apk.name);
