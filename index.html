@@ -349,8 +349,14 @@ bagikan.onclick = () => {
   const riwayat = [];
   let sibuk = false;
   // Pengetahuan AI diambil langsung dari isi halaman ini, jadi ikut berubah kalau website diedit
-  const info = ['.hero','#tentang','#unduh','#info-game','#faq','#kontak','#privasi']
+  const info = () => ['.hero','#tentang','#unduh','#info-game','#faq','#kontak','#privasi']
     .map(q => document.querySelector(q)?.textContent || '').join('\n').replace(/[ \t]+/g,' ').replace(/\n\s*/g,'\n');
+  // Versi dibaca saat pertanyaan dikirim: dari info.json dan nama file APK
+  const versiGame = () => {
+    const v = document.getElementById('versi').textContent.trim();
+    const apk = document.getElementById('apk').getAttribute('download');
+    return `Versi dari info.json: ${v || 'tidak tersedia'}. Nama file APK: ${apk || 'tidak tersedia'}.`;
+  };
   const tautan = [...new Set([...document.querySelectorAll('main a[href^="http"]')].map(a => a.href))].join(', ');
   const aturan = () => `Kamu CS AI resmi Aevrion Studio. Jawab HANYA pertanyaan tentang Aevrion Studio, game-nya, website-nya, dan kontaknya, berdasarkan INFO di bawah.
 Untuk topik lain (pengetahuan umum, coding, PR, berita, dan sebagainya), termasuk bila diselipkan bersama pertanyaan tentang Aevrion, tolak dengan sopan: "Maaf, saya hanya bisa membantu pertanyaan seputar Aevrion."
@@ -363,8 +369,10 @@ Bahasa Indonesia, ramah, ringkas dan enak dibaca (sekitar 60 kata).
 Format: mulai dengan 1 kalimat jawaban langsung. Kalau ada 2 hal atau lebih, beri baris kosong lalu tulis sebagai poin, satu baris per poin diawali "- ". Tebalkan kata penting dengan **seperti ini**. Paragraf maksimal 2 kalimat. Emoji paling banyak satu. Jangan pakai judul atau tabel.
 Waktu sekarang (WIB): ${new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})}.
 Tautan resmi: ${tautan}
+DATA VERSI AEVRIONSKY: ${versiGame()}
+Kalau ditanya versi, pakai DATA VERSI. Utamakan info.json, lalu angka pada nama file APK. Kalau keduanya tidak memuat angka versi, katakan versinya belum tersedia. Jangan menebak.
 INFO:
-${info}`;
+${info()}`;
   const pesan = (teks, saya) => {
     const d = document.createElement('div');
     d.className = 'cs-p' + (saya ? ' saya' : '');
